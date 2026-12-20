@@ -3,12 +3,11 @@
 const el = id => document.getElementById(id);
 const all = (selector) => [...document.querySelectorAll(selector)];
 const chapters = all(".chapters a");
-const speech = window.speechSynthesis;
 const rows = pairs => '<ul>' + pairs.map(([key, text]) => '<li><b>' + key + '</b>' + text + '</li>').join("") + '</ul>';
 const group = (title, content) => '<div><h4>' + title + '</h4>' + content + '</div>';
 const grid = (...items) => '<div class="grid">' + items.join("") + '</div>';
 const boards = {
-  outside: ["当時の候補と柴田が選んだ番号", grid(
+  outside: ["当時の候補としばっちが選んだ番号", grid(
     group("機会（O）", rows(opportunities.map((v,i) => ["O"+(i+1), i ? v : v+"（選択外）"]))),
     group("脅威（T）", rows(threats.map((v,i) => ["T"+(i+1),v])))
   ), "当時の調査から考えた影響の候補です。自社への影響は仮説として扱います。"],
@@ -25,7 +24,7 @@ const boards = {
     group("弱み × 脅威", rows(ideas.slice(8)))
   )],
   merge: ["何をまとめて、何を残す？", grid(
-    group("まとめた案　ST-1＋ST-2","営業の相手と目的が同じ。実績紹介ページで支援前後の変化と柴田流の提案を一緒に見せる。"),
+    group("まとめた案　ST-1＋ST-2","営業の相手と目的が同じ。実績紹介ページで支援前後の変化としばっち流の提案を一緒に見せる。"),
     group("残した案　WT-1 → WO-2","社内の納期管理と、依頼元への案内は目的が違う。まず案件を一覧にし、空き状況が分かってから依頼元に知らせる。")
   )],
   choices: ["重複を整理した9案", rows([...ideas.slice(0,5),combined,...ideas.slice(7)]), "このときの回答は「特になし」。自分でやりたい案があれば、番号や名前で伝えましょう。"],
@@ -37,8 +36,8 @@ const boards = {
   )]
 };
 
-let chapter = 0, step = 0, automatic = false, spoken = false;
-let timer, safetyTimer, generation = 0, utterance;
+let chapter = 0, step = 0, automatic = false;
+let timer;
 const current = () => talks[chapter].scenes[step];
 const isLast = () => step === talks[chapter].scenes.length - 1;
 const atEnd = () => isLast() && chapter === talks.length - 1;
@@ -47,75 +46,14 @@ function updateControls() {
   el("auto").setAttribute("aria-pressed", String(automatic));
   el("auto").querySelector("use").setAttribute("href",automatic ? "#pause" : "#play");
   el("auto").querySelector("span").textContent = automatic ? "一時停止" : "自動送り";
-  el("speak").setAttribute("aria-pressed",String(spoken));
-  el("speak").querySelector("use").setAttribute("href",spoken ? "#voice" : "#muted");
-  el("speak").querySelector("span").textContent = spoken ? "音声停止" : "読み上げ";
   el("auto").disabled = atEnd();
-}
-
-function halt() {
-  generation++;
-  clearTimeout(timer);
-  clearTimeout(safetyTimer);
-  if (utterance) {
-    utterance.onend = utterance.onerror = null;
-    speech.cancel();
-    utterance = null;
-  }
-  all(".speaking").forEach(item => item.classList.remove("speaking"));
-}
-
-function schedule(ms) {
-  if (automatic && !atEnd()) timer = setTimeout(() => move(1, true), ms);
-}
-
-function fallback() {
-  halt();
-  spoken = false;
-  updateControls();
-  el("speech-note").hidden = false;
-  el("speech-note").textContent = "この端末では日本語の音声を使えません。吹き出しでお楽しみください。";
-  schedule(delay());
 }
 
 const delay = () => current().lines.reduce((n,line)=>n+line[1].length*105, 2200) + (current().board ? 5400 : 0);
 function playback() {
-  halt();
+  clearTimeout(timer);
   updateControls();
-  if(!spoken) { schedule(delay()); return; }
-  const session = generation;
-  const lines = current().lines;
-  const bubbles = all(".bubble");
-  function read(i) {
-    if (session !== generation) return;
-    if (i === lines.length) {
-      utterance = null;
-      if (!automatic) { spoken = false; updateControls(); }
-      schedule(current().board ? 6500 : 1500);
-      return;
-    }
-    const [role, text] = lines[i];
-    const script = text.replace(/SWOT/g,"スウォット").replace(/O(\d)/g,"オー$1").replace(/T(\d)/g,"ティー$1").replace(/AI/g,"エーアイ");
-    try {
-      utterance = new SpeechSynthesisUtterance(script);
-      const voices = speech.getVoices().filter(voice=>/^ja/i.test(voice.lang));
-      utterance.lang = "ja-JP";
-      if (voices.length) utterance.voice = voices[role === "s" && voices.length > 1 ? 1 : 0];
-      utterance.pitch = role === "y" ? 1.22 : .92;
-      utterance.rate = role === "y" ? 1.02 : .96;
-      bubbles[i].classList.add("speaking");
-      utterance.onend = () => {
-        if(session !== generation) return;
-        clearTimeout(safetyTimer);
-        bubbles[i].classList.remove("speaking");
-        timer = setTimeout(() => read(i+1), 270);
-      };
-      utterance.onerror = () => { if (session === generation) fallback(); };
-      safetyTimer = setTimeout(fallback, Math.max(18000,script.length*390));
-      speech.speak(utterance);
-    } catch { fallback(); }
-  }
-  read(0);
+  if (automatic && !atEnd()) timer = setTimeout(() => move(1, true), delay());
 }
 
 function render(scroll = false) {
@@ -136,7 +74,7 @@ function render(scroll = false) {
   el("pose").src = "assets/yunie_"+item.pose+".webp";
   const bubbles = item.lines.map(([role,text,label],index) => {
     const y = role === "y";
-    const name = y ? "ユーニー" : "柴田";
+    const name = y ? "ユーニー" : "しばっち";
     const avatar = y ? "yunie_"+item.pose+".webp" : "shibata_face.jpg";
     return '<div class="line '+role+'" style="--order:'+index+'"><div class="mini"><img alt="" src="assets/'+avatar+'">'+name+'</div><div class="bubble">'+(label ? '<small>'+label+'</small>' : '')+'<p>'+text+'</p></div></div>';
   });
@@ -188,16 +126,12 @@ el("advance").addEventListener("click",()=>move(1));
 el("scene-list").addEventListener("change", event=>setScene(chapter,Number(event.target.value)));
 el("auto").addEventListener("click",()=>{
   automatic = !automatic;
-  if(!automatic) spoken = false;
   playback();
 });
-el("speak").hidden = !(speech && window.SpeechSynthesisUtterance);
-el("speak").addEventListener("click",()=>{
-  el("speech-note").hidden = true;
-  spoken = !spoken;
+function pause() {
+  automatic = false;
   playback();
-});
-function pause() { automatic = false; spoken = false; halt(); updateControls(); }
+}
 document.addEventListener("visibilitychange",()=>{if(document.hidden) pause();});
 window.addEventListener("pagehide",pause);
 window.addEventListener("keydown",event=>{
@@ -209,7 +143,7 @@ window.addEventListener("keydown",event=>{
 function start() {
   chapter = Math.max(0,talks.findIndex(t=>location.hash==="#"+t.id));
   step = 0;
-  automatic = spoken = false;
+  automatic = false;
   render();
 }
 window.addEventListener("hashchange",start);
