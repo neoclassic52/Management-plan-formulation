@@ -140,6 +140,7 @@ function showStage() {
   get("yunie").src = "assets/yunie_" + stage.pose + ".webp";
   get("yunie-line").innerHTML = stage.yunie;
   get("shibata-line").innerHTML = stage.shibata;
+  get("our-case").href = "neoclassic.html#" + stage.id;
   document.querySelector(".chat-links").hidden = active !== 0;
   get("return-note").hidden = active === 0;
   get("when").textContent = stage.when;

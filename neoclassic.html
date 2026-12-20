@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffefa">
+  <title>当社の例｜ユーニーと柴田の実演トーク｜事業計画策定セミナー</title>
+  <meta name="description" content="株式会社ネオクラシックの実際の対話を、AI役のユーニーと経営者の柴田が再現。SWOT分析、クロスSWOT分析、アンゾフの成長ベクトルまでを順番にたどります。">
+  <link rel="icon" type="image/webp" href="assets/yunie_wave.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="seminar.css?v=2">
+  <link rel="stylesheet" href="talk.css">
+  <script src="dialogues.js" defer></script>
+  <script src="talk.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9Z" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M7 4v16M17 4v16" stroke-width="5"/></symbol>
+    <symbol id="voice" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM17 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="spark" viewBox="0 0 14 16"><path fill="currentColor" d="M6 0h2v4h2v2h4v4h-4v2H8v4H6v-4H4v-2H0V6h4V4h2z"/><path fill="white" d="M6 6h2v4H6z"/></symbol>
+  </svg>
+  <div class="page">
+    <header>
+      <div class="wrap bar">
+        <div class="brand" aria-label="ネオクラシック"><b aria-hidden="true"><i></i><i></i><i></i><i></i></b>neoclassic</div>
+        <a class="return" href="index.html#swot"><svg class="icon reverse" aria-hidden="true"><use href="#arrow"/></svg>実習に戻る</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <p>株式会社ネオクラシックの実例</p>
+        <h1><svg aria-hidden="true"><use href="#spark"/></svg><em>ユーニー</em>と柴田の<span>実演トーク</span><svg aria-hidden="true"><use href="#spark"/></svg></h1>
+      </div>
+      <nav class="chapters" aria-label="実演を選ぶ">
+        <a href="#swot"><b>01</b>SWOT分析</a>
+        <a href="#cross"><b>02</b>クロス<wbr>SWOT分析</a>
+        <a href="#ansoff"><b>03</b>アンゾフの<wbr>成長ベクトル</a>
+      </nav>
+      <noscript>実演を見るにはブラウザでJavaScriptを有効にしてください。</noscript>
+      <article class="theater" aria-label="会話の実演">
+        <div class="scene-bar">
+          <h2 id="scene-name"></h2>
+          <label class="jump"><span id="count"></span><select id="scene-list" aria-label="場面を選ぶ"></select></label>
+        </div>
+        <div class="progress" aria-hidden="true"><div></div></div>
+        <div class="stage-floor">
+          <div class="actor actor-y" aria-hidden="true">
+            <svg><use href="#spark"/></svg><svg><use href="#spark"/></svg>
+            <img id="pose" src="assets/yunie_wave.webp" alt="">
+            <p>ユーニー <small>AI役</small></p>
+          </div>
+          <div class="lines" aria-live="polite" aria-atomic="true"></div>
+          <div class="actor actor-s" aria-hidden="true">
+            <svg><use href="#spark"/></svg><svg><use href="#spark"/></svg>
+            <img src="assets/shibata.webp" alt="">
+            <p>柴田 <small>経営者</small></p>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="previous"><svg aria-hidden="true" class="icon reverse"><use href="#arrow"/></svg>前へ</button>
+          <button id="auto" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#play"/></svg><span>自動送り</span></button>
+          <button id="speak" aria-pressed="false" hidden><svg aria-hidden="true" class="icon"><use href="#muted"/></svg><span>読み上げ</span></button>
+          <button id="advance"><span>次へ</span><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
+        </div>
+        <p id="speech-note" role="status" hidden></p>
+      </article>
+      <section id="board" hidden></section>
+      <div class="notes">
+        <p>実際のやり取りを実習用に短く再構成しています。<span id="version"></span></p>
+        <a class="return" href="index.html#swot"><svg class="icon reverse" aria-hidden="true"><use href="#arrow"/></svg><span id="practice">自社の実習に戻る</span></a>
+      </div>
+    </main>
+    <footer class="wrap">事業計画策定セミナー<span>株式会社ネオクラシック</span></footer>
+  </div>
+</body>
+</html>

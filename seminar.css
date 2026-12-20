@@ -158,10 +158,16 @@ h1 em { color: #ed4d8b; font-style: normal; }
 .shibata p { background: #eef9ff; }
 .shibata p::before { left: auto; right: -9px; transform: rotate(225deg); }
 .turn strong { font-weight: 900; background: linear-gradient(transparent 63%,#ffea85 63%); }
-#example {
+.examples { display: grid; align-self: center; gap: 9px; justify-items: stretch; }
+.examples #example { width: 100%; }
+#example, #our-case {
   align-self: center; font: 700 14px var(--text); border-radius: 30px;
   border: 1.6px solid var(--ink); background: white; padding: 8px 15px; gap: 9px;
 }
+#our-case { display: flex; align-items: center; justify-content: center; background: #fff1ad; box-shadow: 2px 2px; }
+#our-case:hover { background: #ffe476; }
+#our-case .icon:last-child { margin-left: auto; }
+#example span { margin-left: auto; }
 #example span { font-size: 23px; line-height: .8; margin-bottom: 2px; }
 #example:hover, #dismiss:hover { background: #fff3b2; }
 
@@ -292,7 +298,8 @@ dialog::backdrop { background: #20193599; }
   .portrait { width: 49px; }
   .speaker { font-size: 11px; }
   .dialogue { gap: 11px; }
-  #example { font-size: 13px; padding: 8px 12px; }
+  #example, #our-case { font-size: 13px; padding: 8px 12px; min-height: 39px; }
+  .examples { gap: 7px; }
   .console { border-radius: 15px; box-shadow: 3px 4px; }
   .console-bar { font-size: 13px; padding: 10px 15px; }
   .lives svg { width: 15px; height: 14px; }

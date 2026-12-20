@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="seminar.css">
+  <link rel="stylesheet" href="seminar.css?v=2">
   <script src="prompts.js" defer></script>
-  <script src="seminar.js" defer></script>
+  <script src="seminar.js?v=2" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -115,7 +115,10 @@
             </div>
             <p id="shibata-line"></p>
           </div>
-          <button id="example" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>本屋さんの例を見る<span aria-hidden="true">›</span></button>
+          <div class="examples">
+            <button id="example" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>本屋さんの例を見る<span aria-hidden="true">›</span></button>
+            <a id="our-case" href="neoclassic.html#swot"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h14v11H9l-5 4v-4H3zM8 8h4m9 1v10h-2v3l-4-3h-5"/></svg>当社の例を見る<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
         </div>
 
         <article class="console">
